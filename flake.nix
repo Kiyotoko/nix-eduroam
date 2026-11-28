@@ -1,17 +1,15 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
-    tau.url = "github:tau-lang/tau";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { nixpkgs, tau, flake-utils, ... }:
+  outputs = { nixpkgs, flake-utils, ... }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; };
         lib = nixpkgs.lib;
-        bi =
-          [ tau.packages."${system}".default pkgs.gcc pkgs.qbe pkgs.python313 ];
+        bi = [ pkgs.python313 ];
       in {
         packages = rec {
           default = edu;
@@ -27,8 +25,10 @@
 
             buildInputs = bi;
 
-            propagatedBuildInputs =
-              [ pkgs.python313Packages.requests pkgs.python313Packages.dbus-python ];
+            propagatedBuildInputs = [
+              pkgs.python313Packages.requests
+              pkgs.python313Packages.dbus-python
+            ];
 
             meta = {
               homepage = "https://github.com/Kiyotoko/nix-eduroam";

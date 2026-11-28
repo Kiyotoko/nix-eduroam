@@ -18,15 +18,15 @@ dependencies = [
 requires-python = ">=3.13"
 authors = []
 maintainers = []
-description = "Lovely Spam! Wonderful Spam!"
+description = "Install Eduroam on NixOS."
 readme = "README.md"
 license-files = ["LICENSE"]
 
 [project.urls]
-Homepage = "https://codeberg.org/tau-lang/ochtendzon"
-Documentation = "https://codeberg.org/tau-lang/ochtendzon/src/branch/main/man"
-Repository = "https://codeberg.org/tau-lang/ochtendzon.git"
-"Bug Tracker" = "https://codeberg.org/tau-lang/ochtendzon/issues"
+Homepage = "https://codeberg.org/Kiyotoko/nix-eduroam"
+Documentation = "https://codeberg.org/Kiyotoko/nix-eduroam/src/branch/main/man"
+Repository = "https://codeberg.org/Kiyotoko/nix-eduroam.git"
+"Bug Tracker" = "https://codeberg.org/Kiyotoko/nix-eduroam/issues"
 
 [dependency-groups]
 dev = [
