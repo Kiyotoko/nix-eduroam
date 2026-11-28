@@ -2,6 +2,8 @@
 
 Install Eduroam on NixOS. This script will use the official Eduroam API to fetch your institutions and profiles, find the correct installer and run it with all required packages.
 
+![Demo](./demo.gif)
+
 ## Quickstart
 
 Execute the script from GitHub directly:
@@ -41,5 +43,5 @@ nix run 'github:Kiyotoko/nix-eduroam' -- --dry-run
 Directly specify the profile id without searching for it:
 
 ```sh
-nix run 'github:Kiyotoko/nix-eduroam' --profile-id 12345
+nix run 'github:Kiyotoko/nix-eduroam' -- --profile-id 12345
 ```
