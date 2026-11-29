@@ -1,13 +1,47 @@
 from edu.api import query, api_request
 import re
 import logging
+import os
+import json
+import time
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
 
+def cache_folder():
+    base = os.getenv("XDG_CACHE_HOME")
+    if base is not None:
+        return Path(base) / "edu"
+    base = os.getenv("HOME")
+    if base is not None:
+        return Path(base) / ".cache" / "edu"
+    return Path("~/.cache/edu").expanduser()
+
+
 def fetch_institutions(timeout=10.0):
+    cache = cache_folder()
+    cache.mkdir(exist_ok=True)
+
+    file = cache / "institutions.json"
+    if file.exists():
+        logger.debug("Found cache file")
+        modified = os.stat(file).st_mtime
+        current = time.time()
+        if current - modified < 60 * 60 * 2:
+            try:
+                with open(file, "r") as f:
+                    return json.load(f)
+            except json.decoder.JSONDecodeError:
+                logger.warn("Cache file is invalid, skipping")
+        else:
+            logger.debug("Cache outdated")
+
     logger.debug("Fetch institutions")
-    return api_request(query("listAllIdentityProviders"), timeout=timeout).json()
+    result = api_request(query("listAllIdentityProviders"), timeout=timeout).json()
+    with open(file, "w") as f:
+        json.dump(result, f, ensure_ascii=False)
+    return result
 
 
 def fetch_profiles(institution, timeout=5.0):
