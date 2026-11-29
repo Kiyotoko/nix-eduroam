@@ -2,6 +2,8 @@ from edu.api import api_request, query
 import sys
 import logging
 import hashlib
+import time
+import requests
 
 
 logger = logging.getLogger(__name__)
@@ -27,7 +29,7 @@ def download_installer(profile_id, timeout=5.0, retries=3):
 
             content_type = response.headers.get("Content-Type", "")
             if "application/json" in content_type:
-                raise RuntimeError(f"Unexpected API response: {content[:500]}")
+                raise RuntimeError(f"Unexpected API response: {content_type}")
 
             content = response.content
             if not content:

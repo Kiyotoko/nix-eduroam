@@ -60,17 +60,17 @@ def fetch_profiles(institution, timeout=5.0):
 
 def enter_option(msg, options: list[str]) -> int:
     print(
-        f"{msg}\n\n{"\n".join(map(lambda pair: f"\t{pair[0]}: {pair[1]}", enumerate(options)))}\n",
+        f"{msg}\n\n{"\n".join(map(lambda pair: f"\t{pair[0] + 1}: {pair[1]}", enumerate(options)))}\n",
     )
     while True:
         try:
-            chosen = int(input("Select an option: "))
+            chosen = int(input("Select an option: ")) - 1
             if chosen < 0 or chosen >= len(options):
                 logger.error("Option not found, try again")
                 continue
             return chosen
-        except:
-            logger.error("Invalid input, try again")
+        except ValueError:
+            logger.error("Input is not a number, try again")
 
 
 def find_institution(institution):

@@ -10,6 +10,7 @@
         pkgs = import nixpkgs { inherit system; };
         lib = nixpkgs.lib;
         bi = [ pkgs.python313 ];
+        devDependencies = [ pkgs.nixfmt-rfc-style pkgs.uv pkgs.ruff pkgs.black pkgs.vhs ];
       in {
         packages = rec {
           default = edu;
@@ -38,7 +39,7 @@
           };
         };
         devShells.default = pkgs.mkShell {
-          buildInputs = bi ++ [ pkgs.nixfmt pkgs.uv pkgs.black pkgs.vhs ];
+          buildInputs = bi ++ devDependencies;
 
           env = {
             UV_NO_SYNC = "1";
